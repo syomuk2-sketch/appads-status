@@ -10,7 +10,7 @@
   "found_lines": "huvleview.com, 1, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 1, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "tabview.co.kr",
   "domain_changed": "no"
  },
@@ -25,7 +25,7 @@
   "found_lines": "huvleview.com, 11, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 11, DIRECT, 9941c420a660971f",
   "note": "파일이 https://btoappsoss-maker.github.io/duaoddl/app-ads.txt에만 있음. 크롤러가 보는 루트(https://btoappsoss-maker.github.io/app-ads.txt)는 열리지 않음. 루트에 파일을 올리거나 리다이렉트 필요",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "btoappsoss-maker.github.io",
   "domain_changed": "no"
  },
@@ -40,7 +40,7 @@
   "found_lines": "",
   "expected_line": "huvleview.com, 14, DIRECT, 9941c420a660971f",
   "note": "app-ads.txt에 허블 줄이 없음",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "ggistoree.blogspot.com",
   "domain_changed": "no"
  },
@@ -55,7 +55,7 @@
   "found_lines": "huvleview.com, 21, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 21, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "lolchess-api.herokuapp.com",
   "domain_changed": "no"
  },
@@ -70,7 +70,7 @@
   "found_lines": "huvleview.com, 22, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 22, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "lolegacy-api.herokuapp.com",
   "domain_changed": "no"
  },
@@ -85,7 +85,7 @@
   "found_lines": "",
   "expected_line": "huvleview.com, 24, DIRECT, 9941c420a660971f",
   "note": "app-ads.txt에 허블 줄이 없음",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "mingminggames.blogspot.com",
   "domain_changed": "no"
  },
@@ -100,7 +100,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 34, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 34, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "sosoing.co.kr",
   "domain_changed": "no"
  },
@@ -115,7 +115,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 43, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 43, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "zzalstudio.com",
   "domain_changed": "no"
  },
@@ -130,7 +130,7 @@
   "found_lines": "huvleview.com, 57, DIRECT, 9941c420a660971f | huvleview.com, 68, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 45, DIRECT, 9941c420a660971f",
   "note": "허블 줄은 있지만 자기 번호 줄이 없음",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "rinasoft.co.kr",
   "domain_changed": "no"
  },
@@ -145,7 +145,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 52, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 52, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "ajasmile.com",
   "domain_changed": "yes"
  },
@@ -160,7 +160,7 @@
   "found_lines": "huvleview.com, 55, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 55, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "bugye.net",
   "domain_changed": "no"
  },
@@ -175,7 +175,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 90, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 56, DIRECT, 9941c420a660971f",
   "note": "허블 줄은 있지만 자기 번호 줄이 없음",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "app.metroid.somcloud.com",
   "domain_changed": "no"
  },
@@ -190,7 +190,7 @@
   "found_lines": "huvleview.com, 57, DIRECT, 9941c420a660971f | huvleview.com, 68, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 57, DIRECT, 9941c420a660971f",
   "note": "파일이 https://www.flipfocus.co.kr/app-ads.txt에만 있음. 크롤러가 보는 루트(https://flipfocus.co.kr/app-ads.txt)는 열리지 않음. 루트에 파일을 올리거나 리다이렉트 필요",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "flipfocus.co.kr",
   "domain_changed": "no"
  },
@@ -205,7 +205,7 @@
   "found_lines": "huvleview.com, 58, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 58, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "comup.co.kr",
   "domain_changed": "no"
  },
@@ -220,7 +220,7 @@
   "found_lines": "huvleview.com, 60, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 60, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "fleaplay.com",
   "domain_changed": "no"
  },
@@ -235,7 +235,7 @@
   "found_lines": "huvleview.com,65,DIRECT,9941c420a660971f",
   "expected_line": "huvleview.com, 65, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "site.cashslide.co.kr",
   "domain_changed": "no"
  },
@@ -250,7 +250,7 @@
   "found_lines": "huvleview.com, 68, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 68, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "huvleview.com",
   "domain_changed": "no"
  },
@@ -265,7 +265,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 69, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 69, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "cultureland.app",
   "domain_changed": "no"
  },
@@ -280,7 +280,7 @@
   "found_lines": "huvleview.com,72,DIRECT,9941c420a660971f",
   "expected_line": "huvleview.com, 72, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "knockknockvoca.com",
   "domain_changed": "no"
  },
@@ -295,7 +295,7 @@
   "found_lines": "huvleview.com, 84, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 84, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:01+09:00",
   "domain_prev": "cashplay.io",
   "domain_changed": "no"
  },
@@ -310,7 +310,7 @@
   "found_lines": "huvleview.com, 86, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 86, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:02+09:00",
   "domain_prev": "kkokk.io",
   "domain_changed": "no"
  },
@@ -325,7 +325,7 @@
   "found_lines": "huvleview.com, 87, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 87, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:02+09:00",
   "domain_prev": "psynet.co.kr",
   "domain_changed": "no"
  },
@@ -340,7 +340,7 @@
   "found_lines": "huvleview.com, 88, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 88, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:02+09:00",
   "domain_prev": "moyaweb.com",
   "domain_changed": "no"
  },
@@ -355,7 +355,7 @@
   "found_lines": "huvleview.com, 2, DIRECT, 9941c420a660971f | huvleview.com, 3, DIRECT, 9941c420a660971f | huvleview.com, 90, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 90, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:02+09:00",
   "domain_prev": "somcloud.com",
   "domain_changed": "no"
  },
@@ -370,7 +370,7 @@
   "found_lines": "huvleview.com, 91, DIRECT, 9941c420a660971f",
   "expected_line": "huvleview.com, 91, DIRECT, 9941c420a660971f",
   "note": "",
-  "checked_at": "2026-12-11T10:53+09:00",
+  "checked_at": "2026-12-11T11:02+09:00",
   "domain_prev": "cash-charge.com",
   "domain_changed": "no"
  }
