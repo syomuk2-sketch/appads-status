@@ -21,13 +21,6 @@ jobs:
         run: cp data.json /tmp/prev.json
       - name: app-ads.txt 확인
         run: python check.py
-      - name: 텔레그램 알림
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          PAGE_URL: ${{ vars.PAGE_URL }}
-          NOTIFY_ALWAYS: ${{ vars.NOTIFY_ALWAYS }}
-        run: python notify.py /tmp/prev.json
       - name: 결과 저장
         run: |
           git config user.name "appads-bot"
@@ -35,3 +28,10 @@ jobs:
           git add data.json
           git diff --cached --quiet || git commit -m "app-ads.txt 확인 결과 $(TZ=Asia/Seoul date +%F)"
           git push
+      - name: 텔레그램 알림
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGE_URL: ${{ vars.PAGE_URL }}
+          NOTIFY_ALWAYS: ${{ vars.NOTIFY_ALWAYS }}
+        run: python notify.py /tmp/prev.json
