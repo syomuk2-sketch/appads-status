@@ -1,0 +1,37 @@
+name: app-ads.txt 매일 확인
+
+on:
+  schedule:
+    - cron: "40 0 * * *"   # 매일 09:40 한국 시간 (UTC 00:40)
+  workflow_dispatch:        # Actions 탭에서 수동 실행
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 어제 결과 보관
+        run: cp data.json /tmp/prev.json
+      - name: app-ads.txt 확인
+        run: python check.py
+      - name: 텔레그램 알림
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PAGE_URL: ${{ vars.PAGE_URL }}
+          NOTIFY_ALWAYS: ${{ vars.NOTIFY_ALWAYS }}
+        run: python notify.py /tmp/prev.json
+      - name: 결과 저장
+        run: |
+          git config user.name "appads-bot"
+          git config user.email "appads-bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "app-ads.txt 확인 결과 $(TZ=Asia/Seoul date +%F)"
+          git push
