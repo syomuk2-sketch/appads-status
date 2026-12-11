@@ -1,0 +1,128 @@
+[
+ {
+  "seller_id": 1,
+  "name": "탭뷰 (자체 웹 지면)",
+  "package": null,
+  "ads_txt_url": "https://tabview.co.kr/ads.txt"
+ },
+ {
+  "seller_id": 11,
+  "name": "좋은무음카메라",
+  "package": "com.oss.mcam"
+ },
+ {
+  "seller_id": 14,
+  "name": "찬송가 듣기",
+  "package": "com.ggiguk.myapplication"
+ },
+ {
+  "seller_id": 21,
+  "name": "롤토백과",
+  "package": "com.lolchess.tft"
+ },
+ {
+  "seller_id": 22,
+  "name": "롤 백과",
+  "package": "com.wuochoang.lolegacy"
+ },
+ {
+  "seller_id": 24,
+  "name": "심플 배경화면, 심플 배경화면2, Pop Cat",
+  "package": "com.bidulgogi.bgmaker"
+ },
+ {
+  "seller_id": 34,
+  "name": "스탭캐시, 무브캐시, 캘린캐시",
+  "package": "com.company.step"
+ },
+ {
+  "seller_id": 43,
+  "name": "짤(시즌2)",
+  "package": "com.studiozzal.aos"
+ },
+ {
+  "seller_id": 45,
+  "name": "넌얼마나쓰니",
+  "package": "kr.co.rinasoft.howuse"
+ },
+ {
+  "seller_id": 52,
+  "name": "퀴즈 정답 알리미",
+  "package": "com.ajasmile.happyquiz"
+ },
+ {
+  "seller_id": 55,
+  "name": "부동산 계산기",
+  "package": "cwsf.dapal.realestate"
+ },
+ {
+  "seller_id": 56,
+  "name": "메트로이드",
+  "package": "com.whitecrow.metroid"
+ },
+ {
+  "seller_id": 57,
+  "name": "열공시간",
+  "package": "kr.co.rinasoft.yktime"
+ },
+ {
+  "seller_id": 58,
+  "name": "돈농사, 캐시상사, 커피각, 캐시25, 낚시왕뿌뇽이",
+  "package": "io.comup.moneyfarm"
+ },
+ {
+  "seller_id": 60,
+  "name": "스쿼드매니아",
+  "package": "com.fleaplay.squad.flutter"
+ },
+ {
+  "seller_id": 65,
+  "name": "캐시슬라이드, 스텝업",
+  "package": "com.cashslide"
+ },
+ {
+  "seller_id": 68,
+  "name": "HD 배경화면",
+  "package": "kr.co.mokey.mokeywallpaper_v3"
+ },
+ {
+  "seller_id": 69,
+  "name": "컬쳐랜드",
+  "package": "com.cultureland.ver2"
+ },
+ {
+  "seller_id": 72,
+  "name": "똑똑보카",
+  "package": "com.knockknock.voca"
+ },
+ {
+  "seller_id": 84,
+  "name": "캐시플레이",
+  "package": "com.cashplay.android"
+ },
+ {
+  "seller_id": 86,
+  "name": "꼬끼오 알람",
+  "package": "studiord.kr.kokkio"
+ },
+ {
+  "seller_id": 87,
+  "name": "LIVE스코어",
+  "package": "kr.co.psynet"
+ },
+ {
+  "seller_id": 88,
+  "name": "뭐야이번호",
+  "package": "com.andr.evine.who"
+ },
+ {
+  "seller_id": 90,
+  "name": "솜노트",
+  "package": "com.somcloud.somnote"
+ },
+ {
+  "seller_id": 91,
+  "name": "캐시는내차지",
+  "package": "com.triggers.cashmycharge"
+ }
+]

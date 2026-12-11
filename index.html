@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제휴 앱 app-ads.txt 현황</title>
+<meta name="claude:search" content="허블 제휴 앱들의 app-ads.txt에 허블 줄(huvleview.com, seller_id, DIRECT, TAG-ID)이 제대로 들어가 있는지 보여주는 현황판입니다. 반영률과 상태별 수, 수정 요청할 앱 카드와 복사 버튼, 전체 판매자 표와 검색을 제공합니다. 탭뷰(TabView) 서비스 화면처럼 흰 헤더와 탭뷰 로고, 청록 강조색, 연회색 바탕 위 그림자 카드, Pretendard 글꼴로 꾸민 현황판입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* VOICE: 탭뷰 서비스 화면처럼 밝고 가볍게
+   IDEA: 탭뷰 피드처럼 흰 카드가 연회색 바탕 위에 쌓인 현황판
+   PICTURE: 탭뷰 청록 바탕의 큰 반영률 숫자와 상태 막대
+   COLOUR and TYPE: 탭뷰 청록 #26bfd6, 바탕 #f9fafa, 카드 흰색, 잉크 #1d2225, 보조 #63727e / Pretendard
+   LAYOUT: 흰 헤더(탭뷰 로고), 요약 카드, 수정 요청 카드, 전체 표 */
+:root{color-scheme:light dark;--bg:light-dark(#f9fafa,#121619);--card:light-dark(#ffffff,#1b2126);--ink:light-dark(#1d2225,#eef1f3);--mute:light-dark(#63727e,#9aa6b0);--sub:light-dark(#869098,#7d8892);--line:light-dark(#e9ebed,#2b3238);--panel:light-dark(#f4f5f6,#232a30);--brand:#26bfd6;--brand-ink:light-dark(#178899,#5ed3e4);--hi:var(--brand);--ok:light-dark(#18864b,#4cc38a);--bad:light-dark(#e0533a,#ff7a66);--warn:light-dark(#c27400,#f2b544);--gray:light-dark(#a3b0bc,#6b7682);--shadow:0 4px 8px rgba(29,34,37,.04),0 12px 28px rgba(29,34,37,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;font-feature-settings:"tnum"}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.brandbar{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bb{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{height:22px;width:auto;display:block}
+:root[data-theme=dark] .logo{filter:brightness(1.6)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:brightness(1.6)}}
+.bb span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:9999px;background:var(--panel);box-shadow:inset 0 1px 2px rgba(0,0,0,.08);white-space:nowrap}
+</style>
+<div class="brandbar"><div class="bb"><img class="logo" src="data:image/png;base64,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" width="200" height="37" alt="TabView AI"><span>제휴 앱 app-ads.txt 현황</span></div></div>
+<main class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 32px;margin-bottom:28px}
+h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.meta{margin:0;font-size:13px;color:var(--mute);line-height:1.7;text-align:right}
+.meta code{font-family:inherit;color:var(--ink)}
+@media(max-width:600px){.meta{text-align:left}}
+</style>
+<header class="top">
+  <h1>제휴 앱 app-ads.txt 현황</h1>
+  <p class="meta">기준 줄 <code>huvleview.com, {seller_id}, DIRECT, 9941c420a660971f</code><br>마지막 확인 <span id="at"></span> · 매일 오전 9시 40분경 자동 갱신</p>
+</header>
+
+<style>
+.alert{border-radius:14px;padding:16px 20px;margin-bottom:24px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.alert p{margin:0}.alert b{font-weight:700}
+.alert ul{margin:6px 0 0;padding-left:1.2em;font-size:14px;line-height:1.9}
+.alert small{display:block;margin-top:6px;color:var(--mute);font-size:13px}
+.ack{margin-left:8px;border:0;border-radius:999px;padding:2px 12px;min-height:28px;cursor:pointer;background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn);font-weight:600;font-size:13px}
+</style>
+<section class="alert" id="alert" hidden>
+  <p><b>구글 플레이 웹사이트가 바뀐 앱 <span id="chgN"></span>곳</b></p>
+  <ul id="chgList"></ul>
+  <small>app-ads.txt를 찾는 위치가 바뀌었으니 앱사에 확인하고 sellers.json 도메인도 함께 고쳐 주세요. 확인을 누르면 이 목록에서 빠집니다(이 브라우저에만 저장).</small>
+</section>
+
+<style>
+.sum{background:var(--card);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 40px;align-items:center;padding:28px;border:0;border-radius:16px;box-shadow:var(--shadow)}
+.rate b{display:inline-block;font-size:clamp(56px,8vw,80px);line-height:1;font-weight:800;letter-spacing:-.04em;padding:10px 18px 8px;margin-left:-4px;background:var(--brand);color:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(38,191,214,.35)}
+.rate p{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.stats div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stats dt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.stats dd{margin:4px 0 0;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em}
+.stats dd small{font-size:14px;font-weight:500;color:var(--mute);margin-left:2px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.strip{grid-column:1/-1;position:relative}
+.bar{display:flex;gap:3px;height:12px}
+.bar i{display:block;height:100%;border-radius:3px;min-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:6px}.legend b{color:var(--ink);font-weight:700}
+@media(max-width:760px){.sum{grid-template-columns:1fr;padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sum" aria-label="요약">
+  <div class="rate"><b id="rate"></b><p>반영률 · 파일을 읽은 <span id="read"></span>곳 중 허블 줄이 맞는 비율</p></div>
+  <dl class="stats">
+    <div><dt><span class="dot" style="background:var(--ok)"></span>정상</dt><dd><span id="nOk"></span><small>곳</small></dd></div>
+    <div><dt><span class="dot" style="background:var(--bad)"></span>수정 요청</dt><dd><span id="nGap"></span><small>곳</small></dd></div>
+    <div><dt><span class="dot" style="background:var(--gray)"></span>다시 확인</dt><dd><span id="nRe"></span><small>곳</small></dd></div>
+    <div><dt>제휴 판매자</dt><dd><span id="nAll"></span><small>곳</small></dd></div>
+  </dl>
+  <div class="strip"><div class="bar" id="bar" role="img"></div><ul class="legend" id="legend"></ul></div>
+</section>
+
+<style>
+.sec{margin-top:44px}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:14px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.3}
+.sh p{margin:0;flex-basis:100%;font-size:14px;color:var(--mute)}
+.sh span{font-size:14px;color:var(--brand-ink);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:0;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;background:var(--card);box-shadow:var(--shadow)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ch small{display:block;font-size:13px;color:var(--mute)}
+.ch strong{display:block;font-size:17px;font-weight:700;line-height:1.35}
+.ch a{font-size:13px;color:var(--mute);word-break:break-all}
+.card p{margin:0;font-size:14px;line-height:1.6}
+.lb{display:flex;align-items:center;gap:8px;margin-top:auto;background:var(--panel);border:1px solid rgba(0,0,0,.06);border-radius:9999px;padding:5px 5px 5px 14px}
+.lb code{flex:1;font-family:inherit;font-size:13px;white-space:nowrap;overflow-x:auto;user-select:all}
+.cp{flex:none;min-height:36px;padding:0 16px;border-radius:9999px;border:0;background:var(--brand);color:#fff;cursor:pointer;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(38,191,214,.3)}
+.cp:hover{filter:brightness(.94)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:9999px;font-size:13px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{color:var(--ok)}.c-bad{color:var(--bad)}.c-warn{color:var(--warn)}.c-gray{color:var(--gray)}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+</style>
+<section class="sec" id="todo">
+  <div class="sh"><h2>수정 요청 대상</h2><span id="todoN"></span><p>앱사에 카드의 줄을 app-ads.txt에 추가해 달라고 요청합니다.</p></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ctl select,.ctl input{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:9999px;background:var(--card);font-size:16px}
+.ctl select:focus,.ctl input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.ctl input{flex:1 1 220px;max-width:340px}
+.cp:focus-visible,.ack:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tw{border:0;border-radius:16px;overflow-x:auto;background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;font-weight:600;color:var(--sub);background:var(--card);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+tr.grp td{background:var(--panel);font-size:13px;font-weight:700;color:var(--mute);padding-block:8px}
+td.n{color:var(--mute);width:48px;text-align:right}
+td.sid{white-space:nowrap}td.sid span{display:inline-block;padding:1px 8px;border-radius:6px;background:var(--panel);font-size:13px;font-weight:600}
+td.app{font-weight:600;min-width:150px}
+tr.ok td{color:var(--mute)}tr.ok td.app{font-weight:400}
+.ln{display:block;overflow-wrap:anywhere;font-size:13px}
+td.memo{min-width:260px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}
+td.dom{min-width:170px;overflow-wrap:anywhere}td.fl{min-width:200px}
+.prev{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.chg{border:0;cursor:pointer;margin-left:6px}
+.acked{margin-left:6px;font-size:12px;color:var(--mute)}
+.empty{color:var(--mute);margin:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{display:none}.tw{border-radius:0;border-inline:0}tbody tr{border-bottom:1px solid var(--line)}}
+</style>
+<section class="sec" id="all">
+  <div class="sh"><h2>전체 판매자</h2><span><span id="shown"></span>곳 표시</span></div>
+  <div class="ctl">
+    <select id="fs" aria-label="상태로 거르기">
+      <option value="">모든 상태</option><option>번호 다름</option><option>누락</option><option>파일 없음</option><option>확인 필요</option><option>일부만 확인</option><option>확인 불가</option><option>정상</option>
+    </select>
+    <input id="fq" type="search" placeholder="앱명·seller_id·도메인 검색" aria-label="앱명, seller_id, 도메인 검색">
+  </div>
+  <div class="tw"><table class="stack"><thead><tr><th>#</th><th>앱명</th><th>seller_id</th><th>상태</th><th>구글 플레이 웹사이트</th><th>파일에 있는 허블 줄</th><th>메모</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<style>
+details{margin-top:40px;font-size:14px;color:var(--mute);line-height:1.75}
+summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:44px;display:flex;align-items:center}
+details ul{margin:4px 0 0;padding-left:1.2em}
+</style>
+<details>
+  <summary>확인 방법과 한계</summary>
+  <ul>
+    <li>각 앱의 구글 플레이 개발자 웹사이트 루트에서 /app-ads.txt를 읽고, huvleview.com 줄에 그 판매자의 seller_id가 있는지 봤습니다. 허블 자체 지면(1번)은 tabview.co.kr/ads.txt로 확인했습니다.</li>
+    <li>정상은 자기 번호의 줄이 있는 경우, 번호 다름은 허블 줄은 있지만 다른 번호뿐인 경우, 누락은 파일을 읽었지만 허블 줄이 없는 경우, 파일 없음은 사이트가 오류를 내거나 다른 페이지를 연 경우입니다.</li>
+    <li>확인 불가는 사이트가 열리지 않은 경우입니다. 처음에 자동 도구로 읽지 못한 곳은 12월 9일 브라우저로 다시 확인했습니다.</li>
+    <li>웹사이트 루트 도메인이 이전 값과 다르면(www 차이 제외) 맨 위에 알림을 띄웁니다. 처음 비교 기준은 sellers.json에 등록된 도메인입니다.</li>
+    <li>HD 배경화면은 seller_id 68번으로 확인되어 이전 번호 3번은 뺐습니다. 제휴가 끝난 50곳(2, 4, 5~10, 12, 13, 15~20, 23, 25~33, 35~42, 44, 46, 50, 54, 59, 63, 64, 67, 71, 78, 79, 81, 82, 83, 85, 89번)은 뺐습니다.</li>
+    <li>숫자는 위 확인 시각 기준이며, 앱사가 파일을 고쳐도 다시 확인하기 전까지는 바뀌지 않습니다.</li>
+  </ul>
+</details>
+</main>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+fetch('data.json',{cache:'no-store'}).then((r)=>r.json()).then((DATA)=>{
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (id) => document.getElementById(id);
+const GAP = ['wrong_id','missing','nofile'], RE = ['unreach','partial','check'];
+const ORDER = {wrong_id:1,missing:2,nofile:3,check:4,partial:5,unreach:6,ok:7};
+const BAR_ORDER = {ok:1,wrong_id:2,missing:3,nofile:4,check:5,partial:6,unreach:7};
+const CHIP = {ok:'c-ok',wrong_id:'c-bad',missing:'c-bad',nofile:'c-bad',check:'c-warn',partial:'c-warn',unreach:'c-gray'};
+const COL = {ok:'var(--ok)',wrong_id:'var(--bad)',missing:'var(--bad)',nofile:'var(--bad)',check:'var(--warn)',partial:'var(--warn)',unreach:'var(--gray)'};
+const PROB = {wrong_id:'허블 줄이 있지만 다른 번호만 있습니다.',missing:'app-ads.txt에 허블 줄이 없습니다.',nofile:'app-ads.txt 파일이 열리지 않습니다.'};
+const group = (c) => GAP.includes(c) ? '수정 요청' : c === 'ok' ? '정상' : '다시 확인';
+const chip = (r) => `<span class="chip ${CHIP[r.status_code]||'c-gray'}">${esc(r.status)}</span>`;
+const link = (r) => /^https?:\/\//.test(r.checked_url||'') ? `<a href="${esc(r.checked_url)}" target="_blank" rel="noopener">${esc(r.domain)}</a>` : esc(r.domain);
+const sortRows = (a,b) => (ORDER[a.status_code]-ORDER[b.status_code]) || (a.seller_id-b.seller_id);
+
+const KEY = 'huvle-appads-acks';
+let acks = new Set();
+try { acks = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch {}
+const ackId = (r) => `${r.seller_id}__${r.domain}`;
+const saveAck = (r) => { acks.add(ackId(r)); try { localStorage.setItem(KEY, JSON.stringify([...acks])); } catch {} renderAlert(); renderRows(); };
+
+const n = (codes) => DATA.filter((r) => codes.includes(r.status_code)).length;
+const ok = n(['ok']), gap = n(GAP), re = n(RE), read = ok + gap;
+$('rate').textContent = read ? Math.round(ok / read * 100) + '%' : '—';
+$('read').textContent = read; $('nOk').textContent = ok; $('nGap').textContent = gap; $('nRe').textContent = re; $('nAll').textContent = DATA.length;
+const latest = DATA.map((r) => new Date(r.checked_at)).filter((d) => !isNaN(d)).sort((a,b) => b - a)[0];
+$('at').textContent = latest ? latest.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+
+const counts = new Map();
+for (const r of DATA) { const c = counts.get(r.status) || {s:r.status,code:r.status_code,n:0}; c.n++; counts.set(r.status,c); }
+const segs = [...counts.values()].sort((a,b) => BAR_ORDER[a.code]-BAR_ORDER[b.code]);
+$('bar').innerHTML = segs.map((s) => `<i style="flex:${s.n} 1 0;background:${COL[s.code]}" title="${esc(s.s)} ${s.n}곳"></i>`).join('');
+$('bar').setAttribute('aria-label','상태별 판매자 수: ' + segs.map((s) => `${s.s} ${s.n}곳`).join(', '));
+$('legend').innerHTML = segs.map((s) => `<li><span class="dot" style="background:${COL[s.code]}"></span>${esc(s.s)} <b>${s.n}</b></li>`).join('');
+
+const todo = DATA.filter((r) => GAP.includes(r.status_code)).sort(sortRows);
+$('todoN').textContent = todo.length + '곳';
+$('cards').innerHTML = todo.length ? todo.map((r) => `<article class="card">
+  <div class="ch"><div><small>seller_id ${esc(r.seller_id)}</small><strong>${esc(r.name)}</strong>${link(r)}</div>${chip(r)}</div>
+  <p>${esc(r.note || PROB[r.status_code] || '')}</p>
+  <div class="lb"><code>${esc(r.expected_line)}</code><button class="cp" type="button" data-line="${esc(r.expected_line)}">복사</button></div>
+</article>`).join('') : '<p class="empty">지금 수정을 요청할 앱이 없습니다.</p>';
+$('cards').addEventListener('click', async (e) => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.line); b.textContent = '복사됨'; }
+  catch { const code = b.previousElementSibling; const rg = document.createRange(); rg.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(rg); b.textContent = '선택됨'; }
+  setTimeout(() => { b.textContent = '복사'; }, 1500);
+});
+
+function renderAlert() {
+  const pend = DATA.filter((r) => r.domain_changed === 'yes' && !acks.has(ackId(r)));
+  $('alert').hidden = !pend.length;
+  $('chgN').textContent = pend.length;
+  $('chgList').innerHTML = pend.map((r) => `<li>${esc(r.name)} (seller_id ${esc(r.seller_id)}): ${esc(r.domain_prev)} → ${esc(r.domain)}<button class="ack" type="button" data-id="${esc(r.seller_id)}">확인</button></li>`).join('');
+}
+$('chgList').addEventListener('click', (e) => { const b = e.target.closest('.ack'); if (!b) return; const r = DATA.find((x) => String(x.seller_id) === b.dataset.id); if (r) saveAck(r); });
+
+function renderRows() {
+  const s = $('fs').value, q = $('fq').value.trim().toLowerCase();
+  const rows = DATA.filter((r) => !s || r.status === s)
+    .filter((r) => !q || [r.seller_id, r.name, r.seller_name, r.domain].some((v) => String(v ?? '').toLowerCase().includes(q)))
+    .sort(sortRows);
+  $('shown').textContent = rows.length;
+  if (!rows.length) { $('rows').innerHTML = '<tr><td colspan="7" class="empty">조건에 맞는 판매자가 없습니다.</td></tr>'; return; }
+  let g = null, out = '', i = 0;
+  for (const r of rows) {
+    const gg = group(r.status_code);
+    if (gg !== g) { g = gg; out += `<tr class="grp"><td colspan="7">${gg} ${rows.filter((x) => group(x.status_code) === gg).length}곳</td></tr>`; }
+    let chg = '';
+    if (r.domain_changed === 'yes') {
+      chg = acks.has(ackId(r)) ? '<span class="acked">바뀜 · 확인함</span>' : `<button class="chip c-warn chg" type="button" data-id="${esc(r.seller_id)}" title="눌러서 확인 처리">바뀜</button>`;
+      chg += `<span class="prev">이전: ${esc(r.domain_prev)}</span>`;
+    }
+    const found = String(r.found_lines || '').split(' | ').filter(Boolean).map((l) => `<span class="ln">${esc(l)}</span>`).join('') || '—';
+    out += `<tr class="${r.status_code === 'ok' ? 'ok' : ''}"><td class="n">${++i}</td><td class="app">${esc(r.name)}</td><td class="sid"><span>${esc(r.seller_id)}</span></td><td>${chip(r)}</td><td class="dom">${link(r)}${chg}</td><td class="fl">${found}</td><td class="memo">${esc(r.note)}</td></tr>`;
+  }
+  $('rows').innerHTML = out;
+}
+$('rows').addEventListener('click', (e) => { const b = e.target.closest('.chg'); if (!b) return; const r = DATA.find((x) => String(x.seller_id) === b.dataset.id); if (r) saveAck(r); });
+$('fs').addEventListener('change', renderRows);
+$('fq').addEventListener('input', renderRows);
+renderAlert(); renderRows();
+}).catch(()=>{document.getElementById('cards').textContent='데이터를 불러오지 못했습니다.';});
+</script>
+</body>
+</html>
